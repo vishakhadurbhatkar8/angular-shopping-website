@@ -1,0 +1,55 @@
+
+<div class="container mt-4">
+  <h2>Checkout</h2>
+
+  @if (cartSvc.items().length > 0) {
+    <div class="row">
+      <div class="col-md-6">
+        <h5>Order Summary</h5>
+        <ul class="list-group mb-3">
+          @for (item of cartSvc.items(); track item.id) {
+            <li class="list-group-item d-flex justify-content-between">
+              <div>
+                <strong>{{ item.title }}</strong>
+                <small class="d-block">Qty: {{ item.quantity }}</small>
+              </div>
+              <span>₹ {{ item.price * item.quantity }}</span>
+            </li>
+          }
+          <li
+            class="list-group-item d-flex justify-content-between bg-light"
+          >
+            <strong>Total</strong>
+            <strong>₹ {{ cartSvc.total() }}</strong>
+          </li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <h5>Shipping Info</h5>
+        <form (ngSubmit)="placeOrder()">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" rows="3" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Payment Method</label>
+            <select class="form-control" required>
+              <option>Credit Card</option>
+              <option>UPI</option>
+              <option>Cash on Delivery</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            Place Order
+          </button>
+        </form>
+      </div>
+    </div>
+  } @else {
+    <p>Your cart is empty. <a routerLink="/">Go back to shopping</a></p>
+  }
+</div>

@@ -1,0 +1,39 @@
+<nav class="navbar">
+  <!-- Brand -->
+  <a class="brand" routerLink="/">Angular Shop</a>
+
+  <!-- Center navigation links -->
+  <ul class="nav-links">
+    <li><a routerLink="/">Home</a></li>
+    <li><a routerLink="/profile">Profile</a></li>
+  </ul>
+
+  <!-- Right side: Auth + Cart -->
+  <div class="actions">
+    @if (!authSvc.isLoggedIn()) {
+      <a routerLink="/login" class="btn btn-outline">Login</a>
+      <a routerLink="/signup" class="btn btn-primary">Sign Up</a>
+    } @else {
+      <span class="user">Hi, {{ authSvc.user()?.username }}</span>
+      <button (click)="authSvc.logout()" class="btn btn-danger">Logout</button>
+    }
+
+    <!-- Cart Button -->
+    <button
+      class="btn btn-cart position-relative"
+      (click)="cartDrawer.toggle()"
+    >
+      🛒
+      @if (cartSvc.items().length > 0) {
+        <span
+          class="badge position-absolute top-0 start-100 translate-middle bg-danger rounded-pill"
+        >
+          {{ cartSvc.items().length }}
+        </span>
+      }
+    </button>
+  </div>
+</nav>
+
+<!-- Cart Drawer -->
+<app-cart-drawer #cartDrawer></app-cart-drawer>

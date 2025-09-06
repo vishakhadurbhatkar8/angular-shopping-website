@@ -1,0 +1,28 @@
+<div class="cart-drawer" [class.open]="isOpen()">
+  <div class="cart-header">
+    <h5>Your Cart</h5>
+    <button (click)="toggle()">✕</button>
+  </div>
+
+  @if (cartSvc.items().length > 0) {
+    @for (item of cartSvc.items(); track item.id) {
+      <div class="cart-item">
+        <img [src]="item.image" />
+        <div class="info">
+          <p>{{ item.title }}</p>
+          <p>₹ {{ item.price }} × {{ item.quantity }}</p>
+        </div>
+        <button (click)="cartSvc.remove(item.id)">🗑</button>
+      </div>
+    }
+
+<div class="total">
+  <strong>Total: ₹ {{ cartSvc.total() }}</strong>
+</div>
+<a routerLink="/checkout" class="btn btn-primary w-100 mt-3" (click)="toggle()">
+  Proceed to Checkout
+</a>
+  } @else {
+    <p class="text-muted">Your cart is empty</p>
+  }
+</div>

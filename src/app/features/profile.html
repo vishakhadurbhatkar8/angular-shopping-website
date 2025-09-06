@@ -1,0 +1,14 @@
+<div class="profile-container">
+  @if (isLoggedIn) {
+    <h2>Welcome, {{ user?.username }}</h2>
+    <p><strong>Email:</strong> {{ user?.email }}</p>
+    <p><strong>Role:</strong> {{ user?.role || 'User' }}</p>
+
+    <button class="btn btn-danger" (click)="authSvc.logout()">
+      Logout
+    </button>
+  } @else {
+    <p>You are not logged in.</p>
+    <a routerLink="/login" class="btn btn-primary">Go to Login</a>
+  }
+</div>
